@@ -1,72 +1,838 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Nexora Technologies | Innovate Beyond Limits – IT, AI, Web &amp; Mobile</title>
-<meta name="description" content="Nexora Technologies – web development, mobile apps, AI &amp; automation, cloud and IT consulting from Sivaganga, Tamil Nadu.">
-<meta property="og:title" content="Nexora Technologies – Innovate Beyond Limits"><meta property="og:image" content="/img/slide1.jpg"><meta name="theme-color" content="#4A1828">
-<link rel="icon" href="/img/logo.png"><link rel="stylesheet" href="/css/style.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Nexora Technologies","telephone":"+916383685575","email":"nexoraechnologies26@gmail.com","address":{"@type":"PostalAddress","streetAddress":"2/463 Thethakadu, Singampunari","addressRegion":"Sivaganga","postalCode":"630502","addressCountry":"IN"}}</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#4A1828">
+
+    <title>Nexora Technologies | Innovate Beyond Limits</title>
+    <meta name="description" content="Nexora Technologies delivers modern websites, mobile applications, AI solutions, software development and automation services.">
+    <meta name="keywords" content="Nexora Technologies, Web Development, AI, Software, Mobile Apps, IT Solutions">
+    <meta name="author" content="Nexora Technologies">
+
+    <!-- ROOT PATHS: YOUR FILES ARE IN THE ROOT DIRECTORY -->
+    <link rel="icon" href="logo.png">
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* Basic fallback styles if external CSS is unavailable */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: #FFFDF5;
+            color: #32111C;
+        }
+
+        img {
+            max-width: 100%;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        .loading-screen {
+            position: fixed;
+            inset: 0;
+            background: #32111C;
+            color: #FFFDF5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            z-index: 99999;
+            transition: opacity .5s ease, visibility .5s ease;
+        }
+
+        .loading-screen.hide {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .loading-screen img {
+            width: 100px;
+            height: 100px;
+            object-fit: contain;
+        }
+
+        .loading-bar {
+            width: 180px;
+            height: 3px;
+            background: rgba(255,255,255,.15);
+            margin-top: 20px;
+            overflow: hidden;
+        }
+
+        .loading-bar::after {
+            content: "";
+            display: block;
+            width: 100%;
+            height: 100%;
+            background: #B76E79;
+            animation: load 2.5s linear;
+        }
+
+        @keyframes load {
+            from { transform: translateX(-100%); }
+            to { transform: translateX(0); }
+        }
+
+        .hero {
+            position: relative;
+            min-height: 550px;
+            overflow: hidden;
+        }
+
+        .hero-slide {
+            display: none;
+            min-height: 550px;
+            background-size: cover;
+            background-position: center;
+            color: white;
+            position: relative;
+        }
+
+        .hero-slide.active {
+            display: flex;
+        }
+
+        .hero-slide::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg,
+                rgba(50,17,28,.90),
+                rgba(50,17,28,.35));
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            padding: 100px 8%;
+            max-width: 750px;
+        }
+
+        .hero-content h1 {
+            font-size: clamp(36px, 6vw, 72px);
+            line-height: 1.1;
+        }
+
+        .hero-content p {
+            font-size: 18px;
+            line-height: 1.8;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 13px 24px;
+            border-radius: 30px;
+            background: #B76E79;
+            color: white;
+            margin: 8px 5px 8px 0;
+            transition: .3s;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            background: #D4AF37;
+            color: #32111C;
+        }
+
+        .slider-controls {
+            position: absolute;
+            bottom: 25px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 2;
+            display: flex;
+            gap: 10px;
+        }
+
+        .slider-dot {
+            border: 0;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #E8CFC5;
+            cursor: pointer;
+        }
+
+        .slider-dot.active {
+            background: #D4AF37;
+        }
+
+        .section {
+            padding: 80px 8%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .section-title h2 {
+            font-size: 38px;
+            color: #4A1828;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit,minmax(240px,1fr));
+            gap: 25px;
+        }
+
+        .card {
+            padding: 30px;
+            border-radius: 20px;
+            border: 1px solid #E8CFC5;
+            background: white;
+            transition: .3s;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(74,24,40,.12);
+            border-color: #B76E79;
+        }
+
+        .card h3 {
+            color: #4A1828;
+        }
+
+        .dark-section {
+            background: #4A1828;
+            color: #FFFDF5;
+        }
+
+        .dark-section h2,
+        .dark-section h3 {
+            color: #E8CFC5;
+        }
+
+        .contact-form {
+            max-width: 700px;
+            margin: auto;
+        }
+
+        .contact-form input,
+        .contact-form textarea,
+        .contact-form select {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 14px;
+            margin: 10px 0;
+            border-radius: 10px;
+            border: 1px solid #E8CFC5;
+            font: inherit;
+        }
+
+        footer {
+            background: #32111C;
+            color: #FFFDF5;
+            padding: 60px 8%;
+        }
+
+        footer a {
+            color: #E8CFC5;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit,minmax(200px,1fr));
+            gap: 25px;
+        }
+
+        .mobile-menu {
+            display: none;
+        }
+
+        @media(max-width:768px) {
+            .hero-content {
+                padding: 80px 7%;
+            }
+
+            .hero-slide {
+                min-height: 500px;
+            }
+
+            .hero {
+                min-height: 500px;
+            }
+
+            .section {
+                padding: 55px 6%;
+            }
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: .01ms !important;
+                transition-duration: .01ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
+    </style>
 </head>
+
 <body>
-<div id="splash"><div class="splash-in"><div class="splash-logo"><img src="/img/logo.png" alt="Nexora logo"></div><h1>NEXORA</h1><p>TECHNOLOGIES</p><em>Innovate Beyond Limits</em><div class="bar"><span></span></div></div><canvas id="splashCanvas"></canvas></div>
-<div id="progress"></div>
-<div id="announce">✨ Now booking free consultations – <a href="#booking">Book yours</a><button id="annClose" aria-label="Close">×</button></div>
-<header id="header"><a class="brand" href="#home"><img src="/img/logo.png" alt=""><span><b>NEXORA</b><small>TECHNOLOGIES</small></span></a>
-<nav id="nav"><a href="#home">Home</a><a href="#about">About</a><a href="#services">Services</a><a href="#projects">Projects</a><a href="#ai">Nexora AI</a><a href="#idealab">Idea Lab</a><a href="#contact">Contact</a><a class="cta-m" href="#booking">Get a Quote</a></nav>
-<div class="hdr-actions"><button id="theme" aria-label="Toggle dark mode">🌙</button><a class="btn small" href="#booking">Get a Quote →</a><button id="menu" aria-label="Menu"><i></i><i></i><i></i></button></div></header>
-<main>
-<section id="home"><div id="heroSlider"></div><button class="arrow prev" id="prevSlide" aria-label="Previous">‹</button><button class="arrow next" id="nextSlide" aria-label="Next">›</button><div id="slideDots"></div></section>
-<div class="stats" id="stats"><div><b data-n="120">0</b>+<span>Projects Delivered</span></div><div><b data-n="50">0</b>+<span>Happy Clients</span></div><div><b data-n="9">0</b><span>Services</span></div><div><b data-n="4">0</b>+<span>Years Experience</span></div></div>
 
-<section id="about" class="sec"><div class="wrap"><h2 class="title reveal">About Nexora</h2>
-<div class="grid2"><div class="reveal"><p class="lead">Nexora Technologies is a premium IT and AI company based in Singampunari, Sivaganga. We turn business ideas into fast, secure and beautiful digital products – websites, mobile apps, AI assistants and cloud systems.</p>
-<div class="mv"><div class="glass"><h3>Mission</h3><p>Make modern technology accessible to every business with honest, high-quality delivery.</p></div><div class="glass"><h3>Vision</h3><p>To become a trusted international technology partner from Tamil Nadu.</p></div></div></div>
-<div class="reveal"><h3>Why choose Nexora</h3><ul class="ticks"><li>Premium design with real engineering behind it</li><li>AI-first solutions and automation</li><li>Transparent timelines and fair pricing</li><li>Post-launch support you can reach on WhatsApp</li></ul>
-<div class="timeline"><div><b>2022</b> Started</div><div><b>2023</b> First 50 projects</div><div><b>2025</b> Nexora AI launched</div><div><b>2026</b> International clients</div></div></div></div></div></section>
+<!-- PREMIUM LOADING -->
+<div class="loading-screen" id="loader">
+    <img src="logo.png" alt="Nexora Technologies">
+    <h2>NEXORA TECHNOLOGIES</h2>
+    <p>Innovate Beyond Limits</p>
+    <div class="loading-bar"></div>
+</div>
 
-<section id="services" class="sec alt"><div class="wrap"><h2 class="title reveal">What We Offer</h2><div class="cards" id="svcGrid"></div></div></section>
+<!-- HEADER -->
+<header id="header">
+    <nav class="navbar">
+        <a href="#home" class="logo">
+            <img src="logo.png" alt="Nexora Logo" width="55">
+            <span>NEXORA TECHNOLOGIES</span>
+        </a>
 
-<section id="projects" class="sec"><div class="wrap"><h2 class="title reveal">Project Portfolio</h2>
-<div class="filters"><button class="active" data-f="all">All</button><button data-f="Web">Web</button><button data-f="Mobile">Mobile</button><button data-f="AI">AI</button><button data-f="Cloud">Cloud</button></div>
-<div class="cards pj" id="projectGrid"></div><p class="note">Add your own project links from the <a href="/admin">Admin panel</a> – they appear here instantly.</p></div></section>
+        <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#services">Services</a>
+            <a href="#projects">Projects</a>
+            <a href="#ai">Nexora AI</a>
+            <a href="#idea-lab">Idea Lab</a>
+            <a href="#contact">Contact</a>
+        </div>
 
-<section id="ai" class="sec dark-sec"><div class="wrap"><h2 class="title light reveal">Nexora AI</h2><p class="lead light center">Ask for website ideas, app ideas, code help, project plans and more.</p>
-<div class="chat" id="nexoraChat"><div class="chat-top"><span id="aiStatus">Ready to help</span><div><button id="newAiChat">New chat</button><button id="clearChat">Clear</button></div></div>
-<div id="chatMessages" aria-live="polite"></div>
-<div class="chips"><button data-suggestion="Give me a website idea for a local business">Website idea</button><button data-suggestion="Suggest a mobile app idea for students">App idea</button><button data-suggestion="Plan a project: online booking system">Project plan</button><button data-suggestion="Which technology stack is best for a startup website?">Tech stack</button></div>
-<form id="aiChatForm"><input id="aiInput" placeholder="Type your question…" maxlength="2000" autocomplete="off"><button id="aiSend" class="btn">Send</button></form></div></div></section>
+        <a href="#contact" class="btn">Get a Quote</a>
+    </nav>
+</header>
 
-<section id="idealab" class="sec"><div class="wrap"><h2 class="title reveal">Nexora Idea Lab</h2><div class="lab glass reveal"><div class="lab-row"><select id="ideaKind"><option value="website">Website idea</option><option value="app">Mobile app idea</option><option value="startup">Startup idea</option><option value="business">Business idea</option><option value="project">Project idea</option><option value="prompt">AI prompt</option></select><input id="ideaTopic" placeholder="Topic e.g. agriculture, education…"><button class="btn" id="ideaGo">Generate</button></div>
-<div id="ideaOut" class="idea-out" hidden><div id="ideaText"></div><div class="row-btns"><button id="ideaCopy">Copy</button><button id="ideaSave">Save</button><button id="ideaAgain">Generate again</button></div></div><div id="ideaSaved"></div></div></div></section>
+<!-- HERO SLIDER -->
+<section class="hero" id="home">
 
-<section id="tech" class="sec alt"><div class="wrap"><h2 class="title reveal">Technology Stack</h2><div class="tech"><span>Python</span><span>Flask</span><span>JavaScript</span><span>HTML</span><span>CSS</span><span>AI</span><span>SQL</span><span>Cloud</span><span>API</span><span>Automation</span></div></div></section>
+    <div class="hero-slide active" style="background-image:url('slide1.jpg')">
+        <div class="hero-content">
+            <h1>Innovate Beyond Limits</h1>
+            <p>Transform your ideas into powerful digital experiences with technology and AI.</p>
+            <a href="#services" class="btn">Our Services</a>
+            <a href="#contact" class="btn">Contact Us</a>
+        </div>
+    </div>
 
-<section id="testimonials" class="sec"><div class="wrap"><h2 class="title reveal">Client Testimonials</h2><div class="tslider"><div id="tTrack"></div><div id="tDots"></div></div>
-<form id="reviewForm" class="glass mini"><h3>Leave a review</h3><input name="name" placeholder="Your name" required><select name="rating"><option value="5">★★★★★</option><option value="4">★★★★</option><option value="3">★★★</option></select><textarea name="text" placeholder="Your experience" rows="2" required></textarea><button class="btn">Submit review</button><p class="msg" id="reviewMsg"></p></form></div></section>
+    <div class="hero-slide" style="background-image:url('slide2.jpg')">
+        <div class="hero-content">
+            <h1>Intelligence Meets Innovation</h1>
+            <p>Smart AI solutions and automation for modern businesses.</p>
+            <a href="#ai" class="btn">Explore AI</a>
+        </div>
+    </div>
 
-<section id="faq" class="sec alt"><div class="wrap narrow"><h2 class="title reveal">FAQ</h2>
-<details><summary>What services do you offer?</summary><p>Websites, mobile apps, AI &amp; automation, software, cloud, UI/UX, digital marketing and IT consulting.</p></details>
-<details><summary>How long does a website take?</summary><p>Typically 1–4 weeks depending on pages and features.</p></details>
-<details><summary>What does it cost?</summary><p>Pricing depends on scope. Request a free quote and we reply within one working day.</p></details>
-<details><summary>Do you provide support after delivery?</summary><p>Yes – maintenance and support plans are available.</p></details>
-<details><summary>Can you build an AI chatbot for my business?</summary><p>Yes. Nexora AI is built on Flask with secure server-side API handling.</p></details></div></section>
+    <div class="hero-slide" style="background-image:url('slide3.jpg')">
+        <div class="hero-content">
+            <h1>Build Your Digital Future</h1>
+            <p>Modern websites, applications and scalable software solutions.</p>
+            <a href="#projects" class="btn">Explore Projects</a>
+        </div>
+    </div>
 
-<section id="booking" class="sec"><div class="wrap narrow"><h2 class="title reveal">Book a Consultation</h2>
-<form id="bookForm" class="glass form"><div class="two"><input name="name" placeholder="Full name" required><input name="phone" type="tel" placeholder="Phone" required></div><div class="two"><input name="email" type="email" placeholder="Email"><select name="service" id="bookService"></select></div><div class="two"><input name="date" type="date"><input name="time" type="time"></div><textarea name="details" rows="3" placeholder="Describe your project"></textarea><button class="btn">Request booking</button><p class="msg" id="bookMsg"></p></form></div></section>
+    <div class="hero-slide" style="background-image:url('slide4.jpg')">
+        <div class="hero-content">
+            <h1>Technology That Drives Growth</h1>
+            <p>Helping businesses grow with intelligent technology.</p>
+            <a href="#services" class="btn">Discover Services</a>
+        </div>
+    </div>
 
-<section id="contact" class="sec alt"><div class="wrap"><h2 class="title reveal">Contact Us</h2><div class="grid2">
-<div class="reveal"><ul class="contact-list"><li>📞 <a href="tel:+916383685575">+91 63836 85575</a></li><li>✉️ <a href="mailto:nexoraechnologies26@gmail.com">nexoraechnologies26@gmail.com</a></li><li>💬 <a href="https://wa.me/916383685575" target="_blank" rel="noopener">WhatsApp</a></li><li>📍 2/463 Thethakadu, Singampunari, Sivaganga Dt – 630502</li>
-<li>📷 <a href="https://instagram.com/nexoraechnologies07" target="_blank" rel="noopener">Instagram @nexoraechnologies07</a></li><li>✈️ <a href="https://t.me/nexoraechnologies07" target="_blank" rel="noopener">Telegram</a></li><li>📘 <a href="https://facebook.com/nexoraechnologies07" target="_blank" rel="noopener">Facebook</a></li></ul>
-<form id="contactForm" class="glass form"><input id="name" name="name" placeholder="Your name" required><input id="reply" name="contact" placeholder="Phone or email" required><select name="service" id="contactService"></select><textarea id="message" name="message" rows="3" placeholder="Project inquiry" required></textarea><button class="btn">Send message</button><p class="msg" id="contactMsg"></p></form></div>
-<div class="reveal"><iframe class="map" title="Nexora location" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=2/463+Thethakadu,+Singampunari,+Sivaganga,+Tamil+Nadu+630502&output=embed"></iframe>
-<a class="btn" style="margin-top:12px" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=2/463+Thethakadu+Singampunari+Sivaganga+630502">Open in Google Maps ↗</a></div></div></div></section>
-</main>
-<footer><div class="wrap fgrid"><div><h4>Nexora Technologies</h4><p>Innovate Beyond Limits.</p><div class="soc"><a href="https://instagram.com/nexoraechnologies07" target="_blank" rel="noopener">Instagram</a><a href="https://t.me/nexoraechnologies07" target="_blank" rel="noopener">Telegram</a><a href="https://facebook.com/nexoraechnologies07" target="_blank" rel="noopener">Facebook</a></div></div>
-<div><h4>Quick Links</h4><a href="#about">About</a><a href="#projects">Projects</a><a href="#ai">Nexora AI</a><a href="#faq">FAQ</a></div><div><h4>Services</h4><a href="#services">Web &amp; Mobile</a><a href="#services">AI &amp; Automation</a><a href="#services">Cloud</a></div>
-<div><h4>Newsletter</h4><form id="newsletter"><input type="email" placeholder="Your email" required><button>Join</button></form><p class="msg" id="newsMsg"></p><a href="tel:+916383685575">+91 63836 85575</a></div></div>
-<div class="fbot">© 2026 Nexora Technologies · <a href="/privacy">Privacy Policy</a> · <a href="/terms">Terms &amp; Conditions</a></div></footer>
-<a id="wa" href="https://wa.me/916383685575" target="_blank" rel="noopener" aria-label="WhatsApp">💬</a><button id="backTop" aria-label="Back to top">↑</button><div id="cursor"></div>
-<div id="cookie">We use essential cookies to improve your experience. <button id="cookieOk">Accept</button></div>
-<script src="/js/main.js"></script>
-</body></html>
+    <div class="hero-slide" style="background-image:url('slide5.jpg')">
+        <div class="hero-content">
+            <h1>Your Vision. Our Technology.</h1>
+            <p>Turning business ideas into digital solutions.</p>
+            <a href="#contact" class="btn">Start Your Project</a>
+        </div>
+    </div>
+
+    <div class="slider-controls" id="sliderDots"></div>
+</section>
+
+<!-- STATS -->
+<section class="section">
+    <div class="cards">
+        <div class="card">
+            <h2>120+</h2>
+            <p>Projects Delivered</p>
+        </div>
+        <div class="card">
+            <h2>50+</h2>
+            <p>Happy Clients</p>
+        </div>
+        <div class="card">
+            <h2>8+</h2>
+            <p>Services</p>
+        </div>
+        <div class="card">
+            <h2>4+</h2>
+            <p>Years Experience</p>
+        </div>
+    </div>
+</section>
+
+<!-- ABOUT -->
+<section class="section" id="about">
+    <div class="section-title">
+        <h2>About Nexora</h2>
+        <p>Innovating the digital world.</p>
+    </div>
+
+    <div class="cards">
+        <div class="card">
+            <h3>Our Company</h3>
+            <p>
+                Nexora Technologies is an IT and AI technology company
+                delivering websites, mobile applications, software,
+                intelligent automation and digital solutions.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Our Mission</h3>
+            <p>
+                Make modern technology accessible to businesses
+                through innovative and reliable digital solutions.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Our Vision</h3>
+            <p>
+                Become a trusted technology partner delivering
+                intelligent digital experiences worldwide.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- SERVICES -->
+<section class="section" id="services">
+    <div class="section-title">
+        <h2>Our Services</h2>
+        <p>Technology solutions designed for growth.</p>
+    </div>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>Web Development</h3>
+            <p>Responsive, modern websites and e-commerce platforms.</p>
+        </div>
+
+        <div class="card">
+            <h3>Mobile Development</h3>
+            <p>Mobile applications for Android and iOS.</p>
+        </div>
+
+        <div class="card">
+            <h3>AI & Automation</h3>
+            <p>AI-powered tools, chatbots and business automation.</p>
+        </div>
+
+        <div class="card">
+            <h3>Software Development</h3>
+            <p>Custom business software and management systems.</p>
+        </div>
+
+        <div class="card">
+            <h3>Cloud Solutions</h3>
+            <p>Cloud applications and modern infrastructure solutions.</p>
+        </div>
+
+        <div class="card">
+            <h3>UI/UX Design</h3>
+            <p>Elegant and user-friendly digital experiences.</p>
+        </div>
+
+        <div class="card">
+            <h3>Digital Marketing</h3>
+            <p>Digital growth, branding and online presence.</p>
+        </div>
+
+        <div class="card">
+            <h3>IT Consulting</h3>
+            <p>Technology planning and digital transformation.</p>
+        </div>
+
+        <div class="card">
+            <h3>Business Automation</h3>
+            <p>Smart workflows and automated business processes.</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="section" id="projects">
+    <div class="section-title">
+        <h2>Our Projects</h2>
+        <p>Digital products and innovation.</p>
+    </div>
+
+    <div class="cards" id="projectCards">
+
+        <div class="card">
+            <h3>Project Portfolio</h3>
+            <p>Showcase your applications, websites and digital products.</p>
+            <a href="#contact" class="btn">View Projects</a>
+        </div>
+
+        <div class="card">
+            <h3>Custom Software</h3>
+            <p>Business management and automation applications.</p>
+            <a href="#contact" class="btn">Explore</a>
+        </div>
+
+        <div class="card">
+            <h3>AI Applications</h3>
+            <p>Smart AI-powered platforms and tools.</p>
+            <a href="#ai" class="btn">Explore AI</a>
+        </div>
+
+    </div>
+
+    <p style="text-align:center;margin-top:35px">
+        <strong>Add your own project links and demos here.</strong>
+    </p>
+</section>
+
+<!-- NEXORA AI -->
+<section class="section dark-section" id="ai">
+    <div class="section-title">
+        <h2>Nexora AI</h2>
+        <p>Intelligence meets innovation.</p>
+    </div>
+
+    <div class="card" style="max-width:800px;margin:auto">
+        <h3>Nexora AI Assistant</h3>
+
+        <p>
+            Explore AI-powered assistance for website ideas,
+            software planning, business innovation and coding.
+        </p>
+
+        <div id="aiChat">
+            <div id="aiMessages">
+                <p>
+                    <strong>Nexora AI:</strong>
+                    Welcome! How can I help you today?
+                </p>
+            </div>
+
+            <form id="aiForm">
+                <input
+                    type="text"
+                    id="aiInput"
+                    placeholder="Ask Nexora AI..."
+                    autocomplete="off"
+                    required
+                    style="width:100%;box-sizing:border-box;padding:14px;border-radius:10px"
+                >
+                <button class="btn" type="submit">Send</button>
+                <button class="btn" type="button" id="clearAI">Clear Chat</button>
+            </form>
+        </div>
+    </div>
+</section>
+
+<!-- IDEA LAB -->
+<section class="section" id="idea-lab">
+    <div class="section-title">
+        <h2>Nexora Idea Lab</h2>
+        <p>Explore new digital ideas.</p>
+    </div>
+
+    <div class="cards">
+        <div class="card">
+            <h3>Website Ideas</h3>
+            <p>Explore innovative website concepts.</p>
+        </div>
+
+        <div class="card">
+            <h3>Startup Ideas</h3>
+            <p>Discover new technology business ideas.</p>
+        </div>
+
+        <div class="card">
+            <h3>AI Ideas</h3>
+            <p>Explore AI-powered applications.</p>
+        </div>
+
+        <div class="card">
+            <h3>Project Ideas</h3>
+            <p>Discover projects for students and businesses.</p>
+        </div>
+    </div>
+</section>
+
+<!-- TECHNOLOGIES -->
+<section class="section">
+    <div class="section-title">
+        <h2>Our Technologies</h2>
+    </div>
+
+    <div class="cards">
+        <div class="card"><h3>Python</h3></div>
+        <div class="card"><h3>Flask</h3></div>
+        <div class="card"><h3>JavaScript</h3></div>
+        <div class="card"><h3>HTML</h3></div>
+        <div class="card"><h3>CSS</h3></div>
+        <div class="card"><h3>Artificial Intelligence</h3></div>
+        <div class="card"><h3>SQL</h3></div>
+        <div class="card"><h3>Cloud</h3></div>
+        <div class="card"><h3>Automation</h3></div>
+    </div>
+</section>
+
+<!-- FAQ -->
+<section class="section" id="faq">
+    <div class="section-title">
+        <h2>Frequently Asked Questions</h2>
+    </div>
+
+    <details class="card">
+        <summary>What services does Nexora Technologies offer?</summary>
+        <p>Web development, software, AI, automation, mobile apps and IT services.</p>
+    </details>
+
+    <details class="card">
+        <summary>Can Nexora develop custom websites?</summary>
+        <p>Yes. We develop customized websites for businesses and organizations.</p>
+    </details>
+
+    <details class="card">
+        <summary>Can I request a custom project?</summary>
+        <p>Yes. Contact us with your project requirements.</p>
+    </details>
+
+    <details class="card">
+        <summary>Does Nexora offer AI solutions?</summary>
+        <p>Yes. We work on AI assistants, intelligent applications and automation.</p>
+    </details>
+</section>
+
+<!-- CONTACT -->
+<section class="section" id="contact">
+    <div class="section-title">
+        <h2>Let's Build Something</h2>
+        <p>Contact Nexora Technologies.</p>
+    </div>
+
+    <div class="contact-form">
+
+        <form id="contactForm">
+
+            <input type="text" name="name" placeholder="Your Name" required>
+
+            <input type="email" name="email" placeholder="Your Email" required>
+
+            <input type="tel" name="phone" placeholder="Phone Number">
+
+            <select name="service" required>
+                <option value="">Select Service</option>
+                <option>Web Development</option>
+                <option>Mobile App Development</option>
+                <option>AI & Automation</option>
+                <option>Software Development</option>
+                <option>Cloud Solutions</option>
+                <option>UI/UX Design</option>
+                <option>IT Consulting</option>
+                <option>Other</option>
+            </select>
+
+            <textarea name="message" rows="5" placeholder="Project details" required></textarea>
+
+            <button class="btn" type="submit">Send Inquiry</button>
+
+        </form>
+
+    </div>
+
+    <div style="text-align:center;margin-top:40px">
+
+        <p><strong>Phone:</strong> 6383685575</p>
+
+        <p>
+            <strong>Email:</strong>
+            <a href="mailto:nexoraechnologies26@gmail.com">
+                nexoraechnologies26@gmail.com
+            </a>
+        </p>
+
+        <p><strong>Instagram:</strong> @nexoraechnologies07</p>
+
+        <p><strong>Location:</strong> 2/463 Thethakadu, Singampunari, Sivaganga District, Tamil Nadu 630502</p>
+
+    </div>
+</section>
+
+<!-- MAP -->
+<section class="section">
+    <div class="section-title">
+        <h2>Our Location</h2>
+    </div>
+
+    <iframe
+        title="Nexora Technologies Location"
+        src="https://maps.google.com/maps?q=Thethakadu%20Singampunari%20Sivaganga%20Tamil%20Nadu%20630502&t=&z=15&ie=UTF8&iwloc=&output=embed"
+        width="100%"
+        height="400"
+        style="border:0;border-radius:20px"
+        loading="lazy"
+        allowfullscreen>
+    </iframe>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <div class="footer-grid">
+
+        <div>
+            <h3>NEXORA TECHNOLOGIES</h3>
+            <p>Innovate Beyond Limits.</p>
+            <p>Building modern digital experiences with technology and automation.</p>
+        </div>
+
+        <div>
+            <h3>Quick Links</h3>
+            <p><a href="#home">Home</a></p>
+            <p><a href="#about">About</a></p>
+            <p><a href="#services">Services</a></p>
+            <p><a href="#projects">Projects</a></p>
+            <p><a href="#contact">Contact</a></p>
+        </div>
+
+        <div>
+            <h3>Services</h3>
+            <p>Web Development</p>
+            <p>AI Solutions</p>
+            <p>Software Development</p>
+            <p>Mobile Apps</p>
+        </div>
+
+        <div>
+            <h3>Contact</h3>
+            <p>6383685575</p>
+            <p>nexoraechnologies26@gmail.com</p>
+            <p>Singampunari, Sivaganga</p>
+        </div>
+
+    </div>
+
+    <hr style="border-color:#B76E79;margin:35px 0">
+
+    <p>
+        <a href="privacy.html">Privacy Policy</a> |
+        <a href="terms.html">Terms & Conditions</a>
+    </p>
+
+    <p>© 2026 Nexora Technologies. All Rights Reserved.</p>
+
+</footer>
+
+<!-- WHATSAPP -->
+<a
+    href="https://wa.me/916383685575"
+    target="_blank"
+    rel="noopener"
+    style="position:fixed;bottom:20px;right:20px;background:#25D366;color:white;padding:15px;border-radius:50%;z-index:9999">
+    WhatsApp
+</a>
+
+<!-- ROOT PATH: MAIN JS -->
+<script src="main.js"></script>
+
+<!-- FALLBACK SLIDER AND CONTACT -->
+<script>
+    // Loading screen
+    window.addEventListener("load", function () {
+        setTimeout(function () {
+            document.getElementById("loader").classList.add("hide");
+        }, 3000);
+    });
+
+    // Hero slider fallback
+    const slides = document.querySelectorAll(".hero-slide");
+    const dotsContainer = document.getElementById("sliderDots");
+
+    let slideIndex = 0;
+    let sliderTimer;
+
+    slides.forEach((slide, index) => {
+        const dot = document.createElement("button");
+        dot.className = "slider-dot";
+        dot.setAttribute("aria-label", "Slide " + (index + 1));
+
+        dot.addEventListener("click", () => {
+            showSlide(index);
+            restartSlider();
+        });
+
+        dotsContainer.appendChild(dot);
+    });
+
+    const dots = dotsContainer.querySelectorAll(".slider-dot");
+
+    function showSlide(index) {
+        slides.forEach(slide => slide.classList.remove("active"));
+        dots.forEach(dot => dot.classList.remove("active"));
+
+        slideIndex = index;
+
+        slides[slideIndex].classList.add("active");
+        dots[slideIndex].classList.add("active");
+    }
+
+    function nextSlide() {
+        slideIndex = (slideIndex + 1) % slides.length;
+        showSlide(slideIndex);
+    }
+
+    function restartSlider() {
+        clearInterval(sliderTimer);
+        sliderTimer = setInterval(nextSlide, 5000);
+    }
+
+    showSlide(0);
+    restartSlider();
+
+    // Contact via WhatsApp
+    document.getElementById("contactForm").addEventListener("submit", function(e) {
+        e.preventDefault();
+
+        const form = e.target;
+
+        const name = form.elements.name.value;
+        const email = form.elements.email.value;
+        const phone = form.elements.phone.value;
+        const service = form.elements.service.value;
+        const message = form.elements.message.value;
+
+        const text =
+            "Nexora Website Inquiry\n\n" +
+            "Name: " + name + "\n" +
+            "Email: " + email + "\n" +
+            "Phone: " + phone + "\n" +
+            "Service: " + service + "\n" +
+            "Message: " + message;
+
+        const url = "https://wa.me/916383685575?text=" + encodeURIComponent(text);
+
+        window.open(url, "_blank");
+    });
+</script>
+
+</body>
+</html>
