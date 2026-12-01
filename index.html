@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nexora Technologies | Innovate Beyond Limits – IT, AI, Web &amp; Mobile</title>
+<meta name="description" content="Nexora Technologies – web development, mobile apps, AI &amp; automation, cloud and IT consulting from Sivaganga, Tamil Nadu.">
+<meta property="og:title" content="Nexora Technologies – Innovate Beyond Limits"><meta property="og:image" content="/img/slide1.jpg"><meta name="theme-color" content="#4A1828">
+<link rel="icon" href="/img/logo.png"><link rel="stylesheet" href="/css/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Nexora Technologies","telephone":"+916383685575","email":"nexoraechnologies26@gmail.com","address":{"@type":"PostalAddress","streetAddress":"2/463 Thethakadu, Singampunari","addressRegion":"Sivaganga","postalCode":"630502","addressCountry":"IN"}}</script>
+</head>
+<body>
+<div id="splash"><div class="splash-in"><div class="splash-logo"><img src="/img/logo.png" alt="Nexora logo"></div><h1>NEXORA</h1><p>TECHNOLOGIES</p><em>Innovate Beyond Limits</em><div class="bar"><span></span></div></div><canvas id="splashCanvas"></canvas></div>
+<div id="progress"></div>
+<div id="announce">✨ Now booking free consultations – <a href="#booking">Book yours</a><button id="annClose" aria-label="Close">×</button></div>
+<header id="header"><a class="brand" href="#home"><img src="/img/logo.png" alt=""><span><b>NEXORA</b><small>TECHNOLOGIES</small></span></a>
+<nav id="nav"><a href="#home">Home</a><a href="#about">About</a><a href="#services">Services</a><a href="#projects">Projects</a><a href="#ai">Nexora AI</a><a href="#idealab">Idea Lab</a><a href="#contact">Contact</a><a class="cta-m" href="#booking">Get a Quote</a></nav>
+<div class="hdr-actions"><button id="theme" aria-label="Toggle dark mode">🌙</button><a class="btn small" href="#booking">Get a Quote →</a><button id="menu" aria-label="Menu"><i></i><i></i><i></i></button></div></header>
+<main>
+<section id="home"><div id="heroSlider"></div><button class="arrow prev" id="prevSlide" aria-label="Previous">‹</button><button class="arrow next" id="nextSlide" aria-label="Next">›</button><div id="slideDots"></div></section>
+<div class="stats" id="stats"><div><b data-n="120">0</b>+<span>Projects Delivered</span></div><div><b data-n="50">0</b>+<span>Happy Clients</span></div><div><b data-n="9">0</b><span>Services</span></div><div><b data-n="4">0</b>+<span>Years Experience</span></div></div>
+
+<section id="about" class="sec"><div class="wrap"><h2 class="title reveal">About Nexora</h2>
+<div class="grid2"><div class="reveal"><p class="lead">Nexora Technologies is a premium IT and AI company based in Singampunari, Sivaganga. We turn business ideas into fast, secure and beautiful digital products – websites, mobile apps, AI assistants and cloud systems.</p>
+<div class="mv"><div class="glass"><h3>Mission</h3><p>Make modern technology accessible to every business with honest, high-quality delivery.</p></div><div class="glass"><h3>Vision</h3><p>To become a trusted international technology partner from Tamil Nadu.</p></div></div></div>
+<div class="reveal"><h3>Why choose Nexora</h3><ul class="ticks"><li>Premium design with real engineering behind it</li><li>AI-first solutions and automation</li><li>Transparent timelines and fair pricing</li><li>Post-launch support you can reach on WhatsApp</li></ul>
+<div class="timeline"><div><b>2022</b> Started</div><div><b>2023</b> First 50 projects</div><div><b>2025</b> Nexora AI launched</div><div><b>2026</b> International clients</div></div></div></div></div></section>
+
+<section id="services" class="sec alt"><div class="wrap"><h2 class="title reveal">What We Offer</h2><div class="cards" id="svcGrid"></div></div></section>
+
+<section id="projects" class="sec"><div class="wrap"><h2 class="title reveal">Project Portfolio</h2>
+<div class="filters"><button class="active" data-f="all">All</button><button data-f="Web">Web</button><button data-f="Mobile">Mobile</button><button data-f="AI">AI</button><button data-f="Cloud">Cloud</button></div>
+<div class="cards pj" id="projectGrid"></div><p class="note">Add your own project links from the <a href="/admin">Admin panel</a> – they appear here instantly.</p></div></section>
+
+<section id="ai" class="sec dark-sec"><div class="wrap"><h2 class="title light reveal">Nexora AI</h2><p class="lead light center">Ask for website ideas, app ideas, code help, project plans and more.</p>
+<div class="chat" id="nexoraChat"><div class="chat-top"><span id="aiStatus">Ready to help</span><div><button id="newAiChat">New chat</button><button id="clearChat">Clear</button></div></div>
+<div id="chatMessages" aria-live="polite"></div>
+<div class="chips"><button data-suggestion="Give me a website idea for a local business">Website idea</button><button data-suggestion="Suggest a mobile app idea for students">App idea</button><button data-suggestion="Plan a project: online booking system">Project plan</button><button data-suggestion="Which technology stack is best for a startup website?">Tech stack</button></div>
+<form id="aiChatForm"><input id="aiInput" placeholder="Type your question…" maxlength="2000" autocomplete="off"><button id="aiSend" class="btn">Send</button></form></div></div></section>
+
+<section id="idealab" class="sec"><div class="wrap"><h2 class="title reveal">Nexora Idea Lab</h2><div class="lab glass reveal"><div class="lab-row"><select id="ideaKind"><option value="website">Website idea</option><option value="app">Mobile app idea</option><option value="startup">Startup idea</option><option value="business">Business idea</option><option value="project">Project idea</option><option value="prompt">AI prompt</option></select><input id="ideaTopic" placeholder="Topic e.g. agriculture, education…"><button class="btn" id="ideaGo">Generate</button></div>
+<div id="ideaOut" class="idea-out" hidden><div id="ideaText"></div><div class="row-btns"><button id="ideaCopy">Copy</button><button id="ideaSave">Save</button><button id="ideaAgain">Generate again</button></div></div><div id="ideaSaved"></div></div></div></section>
+
+<section id="tech" class="sec alt"><div class="wrap"><h2 class="title reveal">Technology Stack</h2><div class="tech"><span>Python</span><span>Flask</span><span>JavaScript</span><span>HTML</span><span>CSS</span><span>AI</span><span>SQL</span><span>Cloud</span><span>API</span><span>Automation</span></div></div></section>
+
+<section id="testimonials" class="sec"><div class="wrap"><h2 class="title reveal">Client Testimonials</h2><div class="tslider"><div id="tTrack"></div><div id="tDots"></div></div>
+<form id="reviewForm" class="glass mini"><h3>Leave a review</h3><input name="name" placeholder="Your name" required><select name="rating"><option value="5">★★★★★</option><option value="4">★★★★</option><option value="3">★★★</option></select><textarea name="text" placeholder="Your experience" rows="2" required></textarea><button class="btn">Submit review</button><p class="msg" id="reviewMsg"></p></form></div></section>
+
+<section id="faq" class="sec alt"><div class="wrap narrow"><h2 class="title reveal">FAQ</h2>
+<details><summary>What services do you offer?</summary><p>Websites, mobile apps, AI &amp; automation, software, cloud, UI/UX, digital marketing and IT consulting.</p></details>
+<details><summary>How long does a website take?</summary><p>Typically 1–4 weeks depending on pages and features.</p></details>
+<details><summary>What does it cost?</summary><p>Pricing depends on scope. Request a free quote and we reply within one working day.</p></details>
+<details><summary>Do you provide support after delivery?</summary><p>Yes – maintenance and support plans are available.</p></details>
+<details><summary>Can you build an AI chatbot for my business?</summary><p>Yes. Nexora AI is built on Flask with secure server-side API handling.</p></details></div></section>
+
+<section id="booking" class="sec"><div class="wrap narrow"><h2 class="title reveal">Book a Consultation</h2>
+<form id="bookForm" class="glass form"><div class="two"><input name="name" placeholder="Full name" required><input name="phone" type="tel" placeholder="Phone" required></div><div class="two"><input name="email" type="email" placeholder="Email"><select name="service" id="bookService"></select></div><div class="two"><input name="date" type="date"><input name="time" type="time"></div><textarea name="details" rows="3" placeholder="Describe your project"></textarea><button class="btn">Request booking</button><p class="msg" id="bookMsg"></p></form></div></section>
+
+<section id="contact" class="sec alt"><div class="wrap"><h2 class="title reveal">Contact Us</h2><div class="grid2">
+<div class="reveal"><ul class="contact-list"><li>📞 <a href="tel:+916383685575">+91 63836 85575</a></li><li>✉️ <a href="mailto:nexoraechnologies26@gmail.com">nexoraechnologies26@gmail.com</a></li><li>💬 <a href="https://wa.me/916383685575" target="_blank" rel="noopener">WhatsApp</a></li><li>📍 2/463 Thethakadu, Singampunari, Sivaganga Dt – 630502</li>
+<li>📷 <a href="https://instagram.com/nexoraechnologies07" target="_blank" rel="noopener">Instagram @nexoraechnologies07</a></li><li>✈️ <a href="https://t.me/nexoraechnologies07" target="_blank" rel="noopener">Telegram</a></li><li>📘 <a href="https://facebook.com/nexoraechnologies07" target="_blank" rel="noopener">Facebook</a></li></ul>
+<form id="contactForm" class="glass form"><input id="name" name="name" placeholder="Your name" required><input id="reply" name="contact" placeholder="Phone or email" required><select name="service" id="contactService"></select><textarea id="message" name="message" rows="3" placeholder="Project inquiry" required></textarea><button class="btn">Send message</button><p class="msg" id="contactMsg"></p></form></div>
+<div class="reveal"><iframe class="map" title="Nexora location" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=2/463+Thethakadu,+Singampunari,+Sivaganga,+Tamil+Nadu+630502&output=embed"></iframe>
+<a class="btn" style="margin-top:12px" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=2/463+Thethakadu+Singampunari+Sivaganga+630502">Open in Google Maps ↗</a></div></div></div></section>
+</main>
+<footer><div class="wrap fgrid"><div><h4>Nexora Technologies</h4><p>Innovate Beyond Limits.</p><div class="soc"><a href="https://instagram.com/nexoraechnologies07" target="_blank" rel="noopener">Instagram</a><a href="https://t.me/nexoraechnologies07" target="_blank" rel="noopener">Telegram</a><a href="https://facebook.com/nexoraechnologies07" target="_blank" rel="noopener">Facebook</a></div></div>
+<div><h4>Quick Links</h4><a href="#about">About</a><a href="#projects">Projects</a><a href="#ai">Nexora AI</a><a href="#faq">FAQ</a></div><div><h4>Services</h4><a href="#services">Web &amp; Mobile</a><a href="#services">AI &amp; Automation</a><a href="#services">Cloud</a></div>
+<div><h4>Newsletter</h4><form id="newsletter"><input type="email" placeholder="Your email" required><button>Join</button></form><p class="msg" id="newsMsg"></p><a href="tel:+916383685575">+91 63836 85575</a></div></div>
+<div class="fbot">© 2026 Nexora Technologies · <a href="/privacy">Privacy Policy</a> · <a href="/terms">Terms &amp; Conditions</a></div></footer>
+<a id="wa" href="https://wa.me/916383685575" target="_blank" rel="noopener" aria-label="WhatsApp">💬</a><button id="backTop" aria-label="Back to top">↑</button><div id="cursor"></div>
+<div id="cookie">We use essential cookies to improve your experience. <button id="cookieOk">Accept</button></div>
+<script src="/js/main.js"></script>
+</body></html>
