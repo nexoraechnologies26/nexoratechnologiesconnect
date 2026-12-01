@@ -23,7 +23,7 @@ CONTACT DETAILS (edit in index.html if needed)
   Instagram: nexoraechnologies07   Telegram/Facebook: same name (t.me/ , facebook.com/)
 
 IMAGES
-  img/slide1.jpg..slide5.jpg are the hero slider pictures. Replace them with your own
-  photos (same file names, ~1400x900) to change the slider. img/logo.png is the logo.
+  slide1.jpg..slide5.jpg are the hero slider pictures. Replace them with your own
+  photos (same file names, ~1400x900) to change the slider. logo.png is the logo (all in the root folder).
 
 PAGES: / , /privacy , /terms , /admin , custom 404 , /sitemap.xml

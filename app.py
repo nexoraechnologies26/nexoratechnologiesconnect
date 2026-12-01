@@ -258,7 +258,8 @@ def admin_review(i):
 BLOCK = {'app.py', 'nexora.db', 'requirements.txt', 'RUN_WEBSITE.bat', 'README.txt'}
 @app.route('/<path:path>')
 def static_files(path):
-    if path in BLOCK or path.startswith('__pycache__') or not path.split('/')[0] in ('css', 'js', 'img', 'favicon.ico'):
+    ASSETS = ('style.css', 'main.js', 'logo.png', 'slide1.jpg', 'slide2.jpg', 'slide3.jpg', 'slide4.jpg', 'slide5.jpg', 'favicon.ico')
+    if path in BLOCK or path.startswith('__pycache__') or path not in ASSETS:
         return send_from_directory(ROOT, '404.html'), 404
     return send_from_directory(ROOT, path)
 
